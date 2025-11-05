@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml>
+  <net id="safe_parallel_rework_net" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Safe Parallel Workflow with Rework</text>
+    </name>
+
+    <!-- Places -->
+    <place id="p_start">
+      <name><text>Start</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+
+    <place id="p_ready_a">
+      <name><text>Ready A</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_ready_b">
+      <name><text>Ready B</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_in_a">
+      <name><text>In A</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_in_b">
+      <name><text>In B</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_done_a">
+      <name><text>Done A</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_done_b">
+      <name><text>Done B</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_review">
+      <name><text>Review</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_end">
+      <name><text>End</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <!-- Transitions -->
+    <transition id="t_split">
+      <name><text>Split</text></name>
+    </transition>
+
+    <transition id="t_start_a">
+      <name><text>Start A</text></name>
+    </transition>
+
+    <transition id="t_finish_a">
+      <name><text>Finish A</text></name>
+    </transition>
+
+    <transition id="t_start_b">
+      <name><text>Start B</text></name>
+    </transition>
+
+    <transition id="t_finish_b">
+      <name><text>Finish B</text></name>
+    </transition>
+
+    <transition id="t_review">
+      <name><text>To Review</text></name>
+    </transition>
+
+    <transition id="t_accept">
+      <name><text>Accept</text></name>
+    </transition>
+
+    <transition id="t_rework">
+      <name><text>Rework</text></name>
+    </transition>
+
+    <!-- Arcs: start -> split -> ready_a, ready_b -->
+    <arc id="a1" source="p_start" target="t_split">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a2" source="t_split" target="p_ready_a">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a3" source="t_split" target="p_ready_b">
+      <inscription><text>1</text></inscription>
+    </arc>
+
+    <!-- Branch A: ready_a -> in_a -> done_a -->
+    <arc id="a4" source="p_ready_a" target="t_start_a">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a5" source="t_start_a" target="p_in_a">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a6" source="p_in_a" target="t_finish_a">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a7" source="t_finish_a" target="p_done_a">
+      <inscription><text>1</text></inscription>
+    </arc>
+
+    <!-- Branch B: ready_b -> in_b -> done_b -->
+    <arc id="a8" source="p_ready_b" target="t_start_b">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a9" source="t_start_b" target="p_in_b">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a10" source="p_in_b" target="t_finish_b">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a11" source="t_finish_b" target="p_done_b">
+      <inscription><text>1</text></inscription>
+    </arc>
+
+    <!-- To review: done_a + done_b -> review -->
+    <arc id="a12" source="p_done_a" target="t_review">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a13" source="p_done_b" target="t_review">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a14" source="t_review" target="p_review">
+      <inscription><text>1</text></inscription>
+    </arc>
+
+    <!-- Accept: review -> end -->
+    <arc id="a15" source="p_review" target="t_accept">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a16" source="t_accept" target="p_end">
+      <inscription><text>1</text></inscription>
+    </arc>
+
+    <!-- Rework: review -> back to ready_a & ready_b -->
+    <arc id="a17" source="p_review" target="t_rework">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a18" source="t_rework" target="p_ready_a">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a19" source="t_rework" target="p_ready_b">
+      <inscription><text>1</text></inscription>
+    </arc>
+
+  </net>
+</pnml>

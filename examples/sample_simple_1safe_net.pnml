@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml>
+  <net id="safe_parallel_net" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Safe Parallel Workflow Net</text>
+    </name>
+
+    <!-- Places -->
+    <place id="p_start">
+      <name><text>Start</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+
+    <place id="p_a">
+      <name><text>Branch A</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_b">
+      <name><text>Branch B</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_done_a">
+      <name><text>Done A</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_done_b">
+      <name><text>Done B</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <place id="p_end">
+      <name><text>End</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <!-- Transitions -->
+    <transition id="t_split">
+      <name><text>Split</text></name>
+    </transition>
+
+    <transition id="t_do_a">
+      <name><text>Do A</text></name>
+    </transition>
+
+    <transition id="t_do_b">
+      <name><text>Do B</text></name>
+    </transition>
+
+    <transition id="t_join">
+      <name><text>Join</text></name>
+    </transition>
+
+    <!-- Arcs: start -> split -> (p_a, p_b) -->
+    <arc id="a1" source="p_start" target="t_split">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a2" source="t_split" target="p_a">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a3" source="t_split" target="p_b">
+      <inscription><text>1</text></inscription>
+    </arc>
+
+    <!-- Arcs: p_a -> t_do_a -> p_done_a -->
+    <arc id="a4" source="p_a" target="t_do_a">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a5" source="t_do_a" target="p_done_a">
+      <inscription><text>1</text></inscription>
+    </arc>
+
+    <!-- Arcs: p_b -> t_do_b -> p_done_b -->
+    <arc id="a6" source="p_b" target="t_do_b">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a7" source="t_do_b" target="p_done_b">
+      <inscription><text>1</text></inscription>
+    </arc>
+
+    <!-- Arcs: join -->
+    <arc id="a8" source="p_done_a" target="t_join">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a9" source="p_done_b" target="t_join">
+      <inscription><text>1</text></inscription>
+    </arc>
+    <arc id="a10" source="t_join" target="p_end">
+      <inscription><text>1</text></inscription>
+    </arc>
+  </net>
+</pnml>
